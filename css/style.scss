@@ -1,0 +1,205 @@
+@import './settings';
+
+.container{
+    width: 375px;
+    background: $lightGrayishBlue;
+    .card{
+        width: 85%;
+        border-radius: 12px;
+        margin: 58px auto;
+        background: rgb(255, 255, 255);
+        .img img{
+            width: 100%;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+        .card-content{
+            position: relative;
+            .card-detail{
+                position: relative;
+                z-index: 3;
+                background: white;
+                padding: 18px 32px 12px 32px;
+                h1{
+                    color: $veryDarkGrayishBlue;
+                    font-size: 1.2em;
+                }
+                p{
+                    color: $desaturatedDarkBlue;
+                    font-size: 1.1em;
+                }
+            }
+            .card-user{
+                position: relative;
+                bottom: 0;
+                z-index: 0;
+                height: 62px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 32px 0 32px;
+                width: calc(318.75px - 64px);
+                .user-profil{
+                    display: flex;
+                    img{
+                        border-radius: 400px;
+                        height: 50px;
+                    }
+                    .name-and-birth{
+                        padding-left: 12px;
+                        padding-top: 5px;
+                        h2{
+                            font-size: 1em;
+                            margin: 2px 0;
+                            color: $veryDarkGrayishBlue;
+                        }
+                        p{
+                            margin: 2px 0;
+                            color: $grayishBlue;
+                        }
+                    }
+                }
+                button{
+                    border: none;
+                    height: 30px;
+                    width: 30px;
+                    border-radius: 200px;
+                    justify-self: flex-end;
+                    cursor: pointer;
+                    &:hover{
+                        transition: transform 0.2s ease-in-out;
+                        transform: scale(1.1);
+                    }
+                    img{
+                        height: 15px;
+                    }
+                }
+            }
+            .data-user{
+                position: absolute;
+                height: 62px;
+                width: calc(100% - 64px);
+                z-index: 1;
+                transform: translateY(-62px);
+                transition: transform 0.4s ease-in-out;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 32px 0 32px;
+                background-color: $veryDarkGrayishBlue;
+                border-bottom-left-radius: 12px;
+                border-bottom-right-radius: 12px;
+                .user-links{
+                    width: 75%;
+                    ul{
+                        display: flex;
+                        list-style: none;
+                        padding: 0;
+                        justify-content: space-between;
+                        font-size: 1.1em;
+                        font-weight: 500;
+                        letter-spacing: 2px;
+                        color: $grayishBlue;
+                        .logo-twitter{
+                            img{
+                                transform: scale(1.2) translateY(2px);
+                            }
+                        }
+                    }
+                }
+                button{
+                    border: none;
+                    height: 30px;
+                    width: 30px;
+                    border-radius: 200px;
+                    justify-self: flex-end;
+                    cursor: pointer;
+                    background: $desaturatedDarkBlue;
+                    &:hover{
+                        transition: transform 0.2s ease-in-out;
+                        transform: scale(1.1);
+                    }
+                    img{
+                        height: 15px;
+                        filter: brightness(2);
+                    }
+                }
+            }
+            .data-user.active{
+                transform: translateY(0);
+            }
+        }
+    }
+}
+
+@media (min-width: 1220px){
+    .container{
+        width: 1440px;
+        min-height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .card{
+            display: grid;
+            grid-template-columns: 40% 60%;
+            max-width: 730px;
+            .img img{
+            width: 100%;
+            height: 100%;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 0;
+            border-bottom-left-radius: 12px;
+            }
+            .card-content{
+                .card-detail{
+                    h1{
+                        font-size: 1.8em;
+                    }
+                    p{
+                        font-size: 1.1em;
+                    }
+                }
+                .card-user{
+                    width: calc(100% - 64px);
+                    padding-bottom: 12px;
+                }
+                .data-user{
+                    width: calc(50% - 64px);
+                    transform: scale(0);
+                    height: auto;
+                    bottom:80px;
+                    right:-60px;
+                    left:auto;
+                    transition: transform 0.4s ease-in-out;
+                    z-index: 4;
+                    border-radius: 12px;
+                    .user-links{
+                        width: 100%;
+                        ul{
+                            margin: 12px 0;
+                            li{
+                            }
+                        }
+                    }
+                    .show-user{
+                        display: none;
+                    }
+                &::after{
+                    content:"";
+                    position:absolute;
+                    bottom:-20px;
+                    left:50%;
+                    transform:translateX(-50%);
+                    border-width:10px;
+                    border-style:solid;
+                    border-color:#48556a transparent transparent transparent;
+                }
+                }               
+                .data-user.active{
+                    transform: scale(1);
+                }
+            }
+        }
+    }
+}
